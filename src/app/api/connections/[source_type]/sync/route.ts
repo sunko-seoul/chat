@@ -2,9 +2,6 @@ import { NextResponse } from 'next/server';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
 import type { SourceType } from '@/types/database';
 
-export const runtime = 'nodejs';
-export const maxDuration = 60;
-
 const VALID_SOURCES: SourceType[] = ['notion', 'slack', 'google_calendar', 'ruido'];
 
 function isValidSource(s: string): s is SourceType {
