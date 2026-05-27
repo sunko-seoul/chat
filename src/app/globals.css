@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens — values are HSL triplets so Tailwind's hsl(var(--token)) works. */
+
+@layer base {
+  :root {
+    /* Light (Phase 2) */
+    --background: 0 0% 100%;
+    --foreground: 210 11% 5%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 218 5% 39%;
+    --border: 216 9% 91%;
+    --input: 216 9% 91%;
+    --ring: 250 100% 62%;
+    --primary: 250 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 220 14% 94%;
+    --accent-foreground: 210 11% 5%;
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 5%;
+  }
+
+  .dark {
+    /* Dark mode (default) */
+    --background: 213 14% 5%;        /* #0B0D10 */
+    --foreground: 213 8% 91%;         /* #E6E8EB */
+    --muted: 213 11% 11%;             /* #1A1D21 */
+    --muted-foreground: 213 7% 57%;   /* #8A9099 */
+    --border: 215 9% 16%;             /* #26292E */
+    --input: 215 9% 16%;
+    --ring: 251 100% 68%;             /* #7C5CFF */
+    --primary: 251 100% 68%;          /* #7C5CFF */
+    --primary-foreground: 0 0% 100%;
+    --accent: 215 10% 14%;            /* #1F2226 */
+    --accent-foreground: 213 8% 91%;
+    --destructive: 358 75% 59%;       /* #E5484D */
+    --destructive-foreground: 0 0% 100%;
+    --card: 213 11% 11%;
+    --card-foreground: 213 8% 91%;
+    --popover: 213 11% 11%;
+    --popover-foreground: 213 8% 91%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
